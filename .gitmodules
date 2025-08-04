@@ -1,0 +1,3 @@
+[submodule "client/external/imgui"]
+	path = client/external/imgui
+	url = https://github.com/ocornut/imgui

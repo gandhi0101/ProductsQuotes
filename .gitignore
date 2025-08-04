@@ -1,0 +1,55 @@
+
+
+# 🔒 Archivos sensibles
+.env
+*.env
+
+
+# 🛠️ Build y CMake
+build/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+cmake_install.cmake
+compile_commands.json
+
+# 🧪 Archivos temporales o de pruebas
+*.log
+*.tmp
+*.bak
+*.swp
+*.out
+*.o
+*.obj
+
+# 🚫 Binarios ejecutables
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+
+# 💻 Archivos específicos de IDEs y editores
+.vscode/
+.idea/
+*.code-workspace
+
+# 🍎 Archivos macOS
+.DS_Store
+
+# 📦 Archivos de dependencias descargadas
+/dependencies/
+!client/external/imgui/
+
+vendor/
+
+# 📄 Archivos generados o cacheados
+*.db
+*.sqlite
+*.lock
+*.pid
+
+# 🧑‍💻 Opcional: configuración del usuario
+config.json
+*.user.json
