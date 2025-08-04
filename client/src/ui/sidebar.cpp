@@ -1,29 +1,44 @@
-#include <imgui.h>
+#include "../views/client_list.h"
+#include "../views/settings.h"
+#include "imgui.h"
+#include "sidebar.h"
 
-void renderSidebar(bool& collapsed) {
-    ImGui::SetNextWindowPos(ImVec2(0, 0));
-    ImGui::SetNextWindowSize(ImVec2(collapsed ? 60 : 200, ImGui::GetIO().DisplaySize.y));
+extern ActiveView currentView;
 
+void renderSidebar(bool &collapsed)
+{
     ImGui::Begin("Sidebar", nullptr,
-        ImGuiWindowFlags_NoTitleBar |
-        ImGuiWindowFlags_NoResize |
-        ImGuiWindowFlags_NoMove |
-        ImGuiWindowFlags_NoCollapse |
-        ImGuiWindowFlags_NoBringToFrontOnFocus);
+                 ImGuiWindowFlags_NoTitleBar |
+                     ImGuiWindowFlags_NoResize |
+                     ImGuiWindowFlags_NoMove |
+                     ImGuiWindowFlags_NoCollapse |
+                     ImGuiWindowFlags_NoScrollbar |
+                     ImGuiWindowFlags_NoScrollWithMouse);
 
-    if (ImGui::IsWindowHovered() && collapsed) {
-        collapsed = false;
-    } else if (!ImGui::IsWindowHovered() && !collapsed && ImGui::GetIO().MouseDelta.x < 0) {
-        collapsed = true;
+    ImGui::SetWindowPos(ImVec2(0, 0));
+    ImGui::SetWindowSize(ImVec2(collapsed ? 60.0f : 200.0f, ImGui::GetIO().DisplaySize.y));
+
+    if (collapsed)
+    {
+        if (ImGui::Button("📋"))
+            currentView = ActiveView::Clients;
+        if (ImGui::Button("⚙️"))
+            currentView = ActiveView::Settings;
     }
-
-    if (collapsed) {
-        ImGui::Text("📇");
-    } else {
-        ImGui::Text("📇 Clients");
+    else
+    {
+        ImGui::Text("Menu");
         ImGui::Separator();
-        // Aquí irán más secciones luego
-        ImGui::Text("⚙️ Settings");
+        if (ImGui::Button("Clientes", ImVec2(-FLT_MIN, 0)))
+            currentView = ActiveView::Clients;
+
+        ImGui::Dummy(ImVec2(0.0f, ImGui::GetContentRegionAvail().y - 48.0f)); // Separación visual hasta el final
+
+        ImGui::Text("");
+        ImGui::Separator();
+        if (ImGui::Button("Settings", ImVec2(-FLT_MIN, 0)))
+            currentView = ActiveView::Settings;
+        
     }
 
     ImGui::End();

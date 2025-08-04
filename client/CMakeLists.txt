@@ -5,10 +5,17 @@ set(CMAKE_CXX_STANDARD 17)
 
 add_executable(client_gui
     src/main.cpp
-    src/views/client_list.cpp
+
     src/services/api_client.cpp
+    src/services/config_manager.cpp
+
     src/ui/sidebar.cpp
     src/ui/layout.cpp
+
+    src/views/settings.cpp
+    src/views/client_list.cpp
+
+
 
     # ImGui core
     external/imgui/imgui.cpp
@@ -30,6 +37,7 @@ include_directories(
     src/ui
     external/imgui
     external/imgui/backends
+    external/json/
     /opt/homebrew/include
     /opt/homebrew/opt/glfw/include
 )

@@ -1,3 +1,4 @@
+#define GL_SILENCE_DEPRECATION
 #include "layout.h"
 #include "sidebar.h"
 #include "../views/client_list.h"
@@ -7,29 +8,61 @@
 #include "imgui.h"
 #include <chrono>
 #include <thread>
+#include "../views/settings.h"
+#include <map>
+#include <functional>
+#include <GLFW/glfw3.h>
+#ifdef __APPLE__
+#include <OpenGL/gl.h>
+#else
+#include <GL/gl.h>
+#endif
+#include "../views/settings.h"
 
+ActiveView currentView = ActiveView::Clients;
 
-static void renderMainContent(float sidebarWidth, std::vector<Client>& clients) {
+// Registro dinámico de vistas
+static std::map<ActiveView, std::function<void()>> viewRegistry;
+
+static void renderMainContent(float sidebarWidth)
+{
     ImGui::SetNextWindowPos(ImVec2(sidebarWidth, 0));
     ImGui::SetNextWindowSize(ImVec2(ImGui::GetIO().DisplaySize.x - sidebarWidth, ImGui::GetIO().DisplaySize.y));
 
     ImGui::Begin("MainView", nullptr,
-        ImGuiWindowFlags_NoTitleBar |
-        ImGuiWindowFlags_NoResize |
-        ImGuiWindowFlags_NoMove |
-        ImGuiWindowFlags_NoCollapse |
-        ImGuiWindowFlags_NoScrollbar |
-        ImGuiWindowFlags_NoScrollWithMouse);
+                 ImGuiWindowFlags_NoTitleBar |
+                     ImGuiWindowFlags_NoResize |
+                     ImGuiWindowFlags_NoMove |
+                     ImGuiWindowFlags_NoCollapse |
+                     ImGuiWindowFlags_NoScrollbar |
+                     ImGuiWindowFlags_NoScrollWithMouse);
 
-    renderClientList(clients);
+    // Lógica modular
+    if (viewRegistry.find(currentView) != viewRegistry.end())
+
+    {
+        viewRegistry[currentView]();
+    }
 
     ImGui::End();
 }
 
-void renderApp(GLFWwindow* window)
+void renderApp(GLFWwindow *window)
 {
-    std::vector<Client>& clients = fetchClients();
     static bool sidebarCollapsed = false;
+
+    // Datos que necesita la vista de clientes
+    std::vector<Client> clients = fetchClients();
+
+    viewRegistry[ActiveView::Clients] = [&clients]()
+    {
+        renderClientList(clients);
+    };
+    viewRegistry[ActiveView::Settings] = []()
+    {
+        ImGui::Text("Ajustes"); // Opcional, para debug visual
+        renderSettingsView();
+    };
 
     while (!glfwWindowShouldClose(window))
     {
@@ -41,7 +74,7 @@ void renderApp(GLFWwindow* window)
         renderSidebar(sidebarCollapsed);
 
         float sidebarWidth = sidebarCollapsed ? 60.0f : 200.0f;
-        renderMainContent(sidebarWidth, clients);
+        renderMainContent(sidebarWidth); // ✅ sin clients
 
         ImGui::Render();
         int display_w, display_h;

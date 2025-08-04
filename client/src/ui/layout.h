@@ -1,8 +1,12 @@
-#ifndef LAYOUT_H
-#define LAYOUT_H
+#pragma once
+#include <GLFW/glfw3.h>  // ← importante
 
-#include <GLFW/glfw3.h>
+enum class ActiveView
+{
+    Clients,
+    Settings
+};
+
+extern ActiveView currentView;
 
 void renderApp(GLFWwindow* window);
-
-#endif // LAYOUT_H
