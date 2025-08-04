@@ -3,12 +3,12 @@ project(ClientGUI)
 
 set(CMAKE_CXX_STANDARD 17)
 
-# Archivos fuente del proyecto
-# CMakeLists.txt — Parte importante
 add_executable(client_gui
     src/main.cpp
     src/views/client_list.cpp
     src/services/api_client.cpp
+    src/ui/sidebar.cpp
+    src/ui/layout.cpp
 
     # ImGui core
     external/imgui/imgui.cpp
@@ -22,20 +22,21 @@ add_executable(client_gui
     external/imgui/backends/imgui_impl_opengl3.cpp
 )
 
-
-# Incluir cabeceras necesarias
 include_directories(
     src
+    src/views
+    src/services
+    src/models
+    src/ui
     external/imgui
     external/imgui/backends
     /opt/homebrew/include
     /opt/homebrew/opt/glfw/include
 )
 
-# Enlazar bibliotecas del sistema
 target_link_libraries(client_gui
     "-framework OpenGL"
-    "-L/opt/homebrew/opt/glfw/lib" # Asegura ruta al linker
+    "-L/opt/homebrew/opt/glfw/lib"
     "-lglfw"
     pthread
 )

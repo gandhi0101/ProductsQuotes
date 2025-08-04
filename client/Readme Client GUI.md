@@ -42,6 +42,20 @@ cmake ..
 make
 ./client_gui
 ```
+## Running the GUI Client
+
+After compiling successfully, you can run the client from the project root directory with:
+
+```
+./client/build/client_gui
+```
+
+Or if you are already inside the `client/` directory:
+
+```
+./build/client_gui
+```
+
 
 If you see shader-related errors about GLSL version, update `main.cpp`:
 
